@@ -137,7 +137,9 @@ public:
 };
 
 inline static Logger gLogger;
-Logger *Logger::Shared() {
+/* fork fix (2026-12-11, ys_rl): header-only definition without inline caused
+ * duplicate symbols at link time (multi-TU inclusion); C++17 inline fixes it. */
+inline Logger *Logger::Shared() {
   return &gLogger;
 }
 
